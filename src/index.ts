@@ -2,12 +2,13 @@ import { Adapter } from "@sveltejs/kit";
 import { fileURLToPath } from "url";
 import adapterNode from "@sveltejs/adapter-node";
 import { join } from "path";
+import { mkdirSync, rmSync } from "node:fs";
 
 export interface AdapterProps {
   out?: string;
 }
 
-export default function (props?: AdapterProps) {
+export default function (props?: AdapterProps): Adapter {
   const { out = "./dist" } = props || {};
 
   const nodeAdapter = adapterNode({
@@ -16,12 +17,13 @@ export default function (props?: AdapterProps) {
   });
 
   return {
+    ...nodeAdapter,
     name: "@flit/sveltekit-adapter-pdf-gen-cdk",
     async adapt(builder) {
       const tmp = builder.getBuildDirectory("adapter-pdf-gen-cdk");
-      builder.rimraf(tmp);
-      builder.mkdirp(tmp);
-      builder.rimraf(out);
+      rmSync(tmp, { recursive: true, force: true });
+      mkdirSync(tmp, { recursive: true });
+      rmSync(out, { recursive: true, force: true });
 
       await nodeAdapter.adapt(builder);
 
