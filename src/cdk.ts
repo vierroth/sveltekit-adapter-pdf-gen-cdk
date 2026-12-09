@@ -10,7 +10,6 @@ import {
 import { fileURLToPath } from "url";
 import { Duration } from "aws-cdk-lib";
 import { RetentionDays } from "aws-cdk-lib/aws-logs";
-import { IPrincipal } from "aws-cdk-lib/aws-iam";
 import { join } from "path";
 
 export interface PdfServiceProps {
@@ -19,36 +18,8 @@ export interface PdfServiceProps {
   reservedConcurrentExecutions: number;
 }
 
-export class PdfService extends Construct implements IFunction {
-  readonly grantPrincipal: IPrincipal;
-  readonly functionName: any;
-  readonly functionArn: any;
-  readonly isBoundToVpc: any;
-  readonly latestVersion: any;
-  readonly permissionsNode: any;
-  readonly architecture: any;
-  readonly resourceArnsForGrantInvoke: any;
-  readonly connections: any;
-  readonly stack: any;
-  readonly env: any;
-  readonly applyRemovalPolicy: any;
-  readonly addEventSourceMapping: any;
-  readonly addPermission: any;
-  readonly addToRolePolicy: any;
-  readonly grantInvoke: any;
-  readonly grantInvokeLatestVersion: any;
-  readonly grantInvokeVersion: any;
-  readonly grantInvokeUrl: any;
-  readonly grantInvokeCompositePrincipal: any;
-  readonly metric: any;
-  readonly metricDuration: any;
-  readonly metricErrors: any;
-  readonly metricInvocations: any;
-  readonly metricThrottles: any;
-  readonly addEventSource: any;
-  readonly configureAsyncInvoke: any;
-  readonly addFunctionUrl: any;
-  readonly functionRef: any;
+export class PdfService extends Construct {
+  public readonly function: IFunction;
 
   constructor(scope: Construct, id: string, props: PdfServiceProps) {
     super(scope, id);
@@ -60,7 +31,7 @@ export class PdfService extends Construct implements IFunction {
       compatibleArchitectures: [Architecture.X86_64],
     });
 
-    const lambda = new NodejsFunction(this, "Server", {
+    this.function = new NodejsFunction(this, "Server", {
       ...props,
       architecture: Architecture.X86_64,
       runtime: Runtime.NODEJS_24_X,
@@ -101,35 +72,5 @@ export class PdfService extends Construct implements IFunction {
         },
       },
     });
-
-    this.grantPrincipal = lambda.grantPrincipal;
-    this.functionName = lambda.functionName;
-    this.functionArn = lambda.functionArn;
-    this.isBoundToVpc = lambda.isBoundToVpc;
-    this.latestVersion = lambda.latestVersion;
-    this.permissionsNode = lambda.permissionsNode;
-    this.architecture = lambda.architecture;
-    this.resourceArnsForGrantInvoke = lambda.resourceArnsForGrantInvoke;
-    this.connections = lambda.isBoundToVpc ? lambda.connections : undefined;
-    this.stack = lambda.stack;
-    this.env = lambda.env;
-    this.applyRemovalPolicy = lambda.applyRemovalPolicy;
-    this.addEventSourceMapping = lambda.addEventSourceMapping;
-    this.addPermission = lambda.addPermission;
-    this.addToRolePolicy = lambda.addToRolePolicy;
-    this.grantInvoke = lambda.grantInvoke;
-    this.grantInvokeLatestVersion = lambda.grantInvokeLatestVersion;
-    this.grantInvokeVersion = lambda.grantInvokeVersion;
-    this.grantInvokeUrl = lambda.grantInvokeUrl;
-    this.grantInvokeCompositePrincipal = lambda.grantInvokeCompositePrincipal;
-    this.metric = lambda.metric;
-    this.metricDuration = lambda.metricDuration;
-    this.metricErrors = lambda.metricErrors;
-    this.metricInvocations = lambda.metricInvocations;
-    this.metricThrottles = lambda.metricThrottles;
-    this.addEventSource = lambda.addEventSource;
-    this.configureAsyncInvoke = lambda.configureAsyncInvoke;
-    this.addFunctionUrl = lambda.addFunctionUrl;
-    this.functionRef = lambda.functionRef;
   }
 }
